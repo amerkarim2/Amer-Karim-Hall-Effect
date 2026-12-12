@@ -22,7 +22,7 @@
   function num(value, name) {
     var n = typeof value === 'string' ? Number(value) : value;
     if (typeof n !== 'number' || !isFinite(n)) {
-      throw new TypeError(name + ' must be a number');
+      throw new TypeError(name + ' لازم يكون رقم');
     }
     return n;
   }
@@ -30,16 +30,16 @@
   function positive(value, name) {
     var n = num(value, name);
     if (n <= 0) {
-      throw new Error('The ' + name + ' must be above zero');
+      throw new Error(name + ' لازم يكون أكبر من صفر');
     }
     return n;
   }
 
   function hall(currentA, fluxT, thicknessMm, n) {
-    var i = positive(currentA, 'current');
-    var b = positive(fluxT, 'flux density');
-    var t = positive(thicknessMm, 'thickness') / 1000;
-    var density = positive(n, 'number density');
+    var i = positive(currentA, 'التيار');
+    var b = positive(fluxT, 'كثافة الفيض');
+    var t = positive(thicknessMm, 'السمك') / 1000;
+    var density = positive(n, 'عدد حاملات الشحنة');
     var voltage = b * i / (density * E * t);
     return {
       currentA: i,
@@ -53,10 +53,10 @@
   }
 
   function densityFromVoltage(currentA, fluxT, thicknessMm, voltageV) {
-    var i = positive(currentA, 'current');
-    var b = positive(fluxT, 'flux density');
-    var t = positive(thicknessMm, 'thickness') / 1000;
-    var v = positive(voltageV, 'Hall voltage');
+    var i = positive(currentA, 'التيار');
+    var b = positive(fluxT, 'كثافة الفيض');
+    var t = positive(thicknessMm, 'السمك') / 1000;
+    var v = positive(voltageV, 'فولت هول');
     return {
       numberDensity: b * i / (E * t * v),
       carriersPerCm3: (b * i / (E * t * v)) / 1e6
