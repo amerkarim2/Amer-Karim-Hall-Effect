@@ -1,0 +1,10 @@
+{
+  "name": "amer-karim-hall-effect",
+  "version": "1.0.0",
+  "description": "The Hall voltage across a current carrying strip, the carrier density it measures, and why metals give microvolts - an Arabic physics study tool by Amer Karim",
+  "main": "lib.js",
+  "scripts": { "test": "node --test" },
+  "keywords": ["physics", "hall effect", "magnetic field", "carrier density", "arabic", "thanawiya"],
+  "author": "Amer Karim",
+  "license": "MIT"
+}
