@@ -42,13 +42,13 @@ test('a metal with fewer carriers gives a bigger Hall voltage', () => {
 });
 
 test('nonsense is refused rather than turned into a number', () => {
-  assert.throws(() => h.hall(0, 0.5, 0.1, 8.5e28), /current must be above zero/);
-  assert.throws(() => h.hall(-1, 0.5, 0.1, 8.5e28), /current must be above zero/);
-  assert.throws(() => h.hall(1, 0, 0.1, 8.5e28), /flux density must be above zero/);
-  assert.throws(() => h.hall(1, 0.5, 0, 8.5e28), /thickness must be above zero/);
-  assert.throws(() => h.hall(1, 0.5, 0.1, 0), /number density must be above zero/);
-  assert.throws(() => h.hall('abc', 0.5, 0.1, 8.5e28), /must be a number/);
-  assert.throws(() => h.densityFromVoltage(1, 0.5, 0.1, 0), /Hall voltage must be above zero/);
+  assert.throws(() => h.hall(0, 0.5, 0.1, 8.5e28), /التيار لازم يكون أكبر من صفر/);
+  assert.throws(() => h.hall(-1, 0.5, 0.1, 8.5e28), /التيار لازم يكون أكبر من صفر/);
+  assert.throws(() => h.hall(1, 0, 0.1, 8.5e28), /كثافة الفيض لازم يكون أكبر من صفر/);
+  assert.throws(() => h.hall(1, 0.5, 0, 8.5e28), /السمك لازم يكون أكبر من صفر/);
+  assert.throws(() => h.hall(1, 0.5, 0.1, 0), /عدد حاملات الشحنة لازم يكون أكبر من صفر/);
+  assert.throws(() => h.hall('abc', 0.5, 0.1, 8.5e28), /لازم يكون رقم/);
+  assert.throws(() => h.densityFromVoltage(1, 0.5, 0.1, 0), /فولت هول لازم يكون أكبر من صفر/);
 });
 
 test('the material table lists the three metals at the same setting', () => {
